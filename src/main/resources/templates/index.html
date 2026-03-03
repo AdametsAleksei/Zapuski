@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dark Site</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="tabs">
+    <button class="tab-button active" onclick="openTab('tab1')">Запустить</button>
+    <button class="tab-button" onclick="openTab('tab2')">Получить информацию по сотруднику</button>
+    <button class="tab-button" onclick="openTab('tab3')">Вкладка 3</button>
+</div>
+
+<div id="tab1" class="tab-content active">
+    <h2>Запустить</h2>
+    <form>
+        <div class="form-row">
+            <label>
+                <input type="text" placeholder="ФИО">
+            </label>
+            <label>
+                <input type="text" placeholder="Вид документа">
+            </label>
+            <label>
+                <select>
+                    <option value="">Куда</option>
+                    <option>Вариант 1</option>
+                    <option>Вариант 2</option>
+                    <option>Вариант 3</option>
+                </select>
+            </label>
+            <label>
+                <input type="text" placeholder="Дата запуска (по умолчанию сегодня)">
+            </label>
+            <label>
+                <input type="text" placeholder="Менеджер">
+            </label>
+            <label>
+                <input type="text" placeholder="Стоимость">
+            </label>
+            <label>
+                <input type="text" placeholder="Ссылка на сделку">
+            </label>
+            <label>
+                <input type="text" placeholder="Статус">
+            </label>
+        </div>
+    </form>
+</div>
+
+<div id="tab2" class="tab-content">
+    <h2>Вкладка 2</h2>
+    <p>Тут будет контент второй вкладки</p>
+</div>
+
+<div id="tab3" class="tab-content">
+    <h2>Вкладка 3</h2>
+    <p>Тут будет контент третьей вкладки</p>
+</div>
+
+<script>
+    function openTab(tabId) {
+        const tabs = document.querySelectorAll(".tab-content");
+        const buttons = document.querySelectorAll(".tab-button");
+
+        tabs.forEach(t => t.classList.remove("active"));
+        buttons.forEach(b => b.classList.remove("active"));
+
+        document.getElementById(tabId).classList.add("active");
+        event.target.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
